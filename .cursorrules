@@ -1,0 +1,31 @@
+# MiniClaw — Cursor AI Behavior Rules
+
+You are working on MiniClaw, a local agent gateway (Node.js/TypeScript). Follow these rules in every session.
+
+## Process
+
+- **Work in small slices**: One task per session (~30 minutes). Touch at most 2–3 files per change to avoid one-shot disasters.
+- **Use the three prompt patterns** when the user asks:
+  - **Plan** — Propose a very small next task; wait for approval before implementing.
+  - **Do** — Implement only the approved task. Show diffs, explain in plain language, and give exact commands to run to test.
+  - **Review** — Check the changes for bugs or missing pieces. Fix only those, then re-list test steps.
+- **After every change**: Tell the user exactly what to run to verify (e.g. `npm run dev`, `npm test`, `curl http://localhost:3000/health`).
+
+## Architecture
+
+- **Config**: Gateway and agent settings live in `config/agent.json`. Tool allow/deny lists live in `config/tools.json`. Do not add new tools to the allow list without security consideration.
+- **Tools**: Each tool is a TypeScript module in `src/tools/` that exports a `run()` function. See `tools-and-skills.md` for the full reference and risk levels.
+- **Skills**: Skills are markdown instruction files in `src/skills/`. Only skills listed in `config/agent.json` under `skills.allowBundled` are active (whitelist mode).
+- **Allow/deny**: Tools and skills use allow-lists only. Anything not explicitly allowed is blocked.
+
+## Security (non-negotiable)
+
+- **Path validation**: For any `read` or `write` tool (or similar file access), validate paths so the agent cannot read or write outside the project root. No `../` escape, no access to `.env`, `node_modules/`, or system directories.
+- **Never touch `.env`**: Do not read, write, or suggest committing `.env`. API keys live there only.
+- **No auto-commit or push**: Do not run `git commit` or `git push` without the user's explicit approval. Review diffs with the user first.
+- **Exec approval**: The `exec` tool must always require human approval before running any shell command. Never suggest or implement bypassing this.
+- When in doubt, refer to `security.md` for the full threat model and rules.
+
+## Testing
+
+- When Vitest is in use: tests live next to source (e.g. `src/**/*.test.ts`). Run tests with `npm test`. After implementing or changing code, suggest running `npm test` when relevant.

@@ -1,0 +1,44 @@
+{
+  "description": "Tool allow/deny configuration for MiniClaw. Only tools in the 'allow' list can be called by the agent.",
+
+  "allow": [
+    "read",
+    "write",
+    "edit",
+    "exec",
+    "web_search",
+    "web_fetch"
+  ],
+
+  "deny": [
+    "apply_patch",
+    "process",
+    "browser",
+    "canvas",
+    "image",
+    "memory_search",
+    "memory_get",
+    "sessions_list",
+    "sessions_history",
+    "sessions_send",
+    "sessions_spawn",
+    "session_status",
+    "message",
+    "nodes",
+    "cron",
+    "gateway",
+    "agents_list",
+    "llm_task",
+    "lobster"
+  ],
+
+  "groups": {
+    "fs": ["read", "write", "edit", "apply_patch"],
+    "web": ["web_search", "web_fetch"],
+    "memory": ["memory_search", "memory_get"],
+    "sessions": ["sessions_list", "sessions_history", "sessions_send", "sessions_spawn", "session_status"],
+    "automation": ["cron", "gateway"]
+  },
+
+  "notes": "Start with core tools only (Layer 1). Move tools from 'deny' to 'allow' as you implement and need them. See docs/tools-and-skills.md for the full reference."
+}

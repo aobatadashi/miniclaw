@@ -1,0 +1,28 @@
+# Environment and secrets — never commit
+.env
+.env.local
+.env.*.local
+
+# Runtime state (MiniClaw creates this)
+.miniclaw/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# OS and editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+*.log
+
+# Optional: uncomment if you use Python venvs
+# venv/
+# __pycache__/
+# *.pyc

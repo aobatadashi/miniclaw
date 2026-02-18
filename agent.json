@@ -1,0 +1,59 @@
+{
+  "name": "MiniClaw",
+  "version": "0.1.0",
+  "description": "OpenClaw-inspired local agent gateway",
+
+  "gateway": {
+    "port": 3000,
+    "host": "localhost",
+    "mode": "local"
+  },
+
+  "model": {
+    "primary": "anthropic/claude-3-5-haiku-20241022",
+    "fallbacks": [
+      "anthropic/claude-sonnet-4-20250514",
+      "ollama/llama3.3"
+    ]
+  },
+
+  "tools": {
+    "configPath": "./config/tools.json"
+  },
+
+  "skills": {
+    "allowBundled": [
+      "summarize",
+      "weather",
+      "healthcheck"
+    ],
+    "skillsDirectory": "./src/skills"
+  },
+
+  "memory": {
+    "enabled": true,
+    "storagePath": "./.miniclaw/memory",
+    "maxEntriesPerSession": 100
+  },
+
+  "sessions": {
+    "storagePath": "./.miniclaw/sessions",
+    "maxHistoryMessages": 50
+  },
+
+  "budget": {
+    "dailyLimitUSD": 2.00,
+    "monthlyLimitUSD": 25.00,
+    "alertAtPercentage": 80
+  },
+
+  "logging": {
+    "level": "info",
+    "directory": "./.miniclaw/logs"
+  },
+
+  "approvals": {
+    "exec": { "enabled": true },
+    "message": { "enabled": true }
+  }
+}
